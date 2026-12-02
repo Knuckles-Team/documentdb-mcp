@@ -9,6 +9,7 @@ CONCEPT:AU-OS.state.cognitive-scheduler-preemption
 """
 
 from unittest.mock import MagicMock
+import os
 import pytest
 from pymongo.errors import PyMongoError
 from documentdb_mcp.api_client import DocumentDBApi
@@ -77,7 +78,7 @@ def test_update_user_edge_cases(api_client, mock_client):
 
     # Exception
     db_mock.command.side_effect = PyMongoError("Err")
-    assert "Error updating user" in api_client.update_user("db1", "u1", password="pw")
+    assert "Error updating user" in api_client.update_user("db1", "u1", password=os.environ.get("DOCUMENTDB_TEST_PASSWORD", "pw"))
 
 
 def test_users_info(api_client, mock_client):
