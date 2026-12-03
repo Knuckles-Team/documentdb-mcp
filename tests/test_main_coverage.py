@@ -5,7 +5,7 @@ CONCEPT:AU-ECO.mcp.fastmcp-middleware
 
 import runpy
 import sys
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 
 
@@ -17,6 +17,7 @@ def test_mcp_server_module_execution():
     # CONCEPT:AU-ECO.mcp.fastmcp-middleware
     mock_mcp = MagicMock()
     mock_mcp.custom_route.return_value = lambda fn: fn
+    mock_mcp.list_tools = AsyncMock(return_value=[])
     mock_args = MagicMock()
     mock_args.transport = "stdio"
     mock_args.auth_type = "none"
