@@ -35,6 +35,16 @@ class _FakeTransport:
         )
 
     async def submit(self, request: Any) -> Any:
+        for record in request.records:
+            _payload = getattr(record, "payload", {}) or {}
+            _url = _payload.get("url") or _payload.get("uri") or _payload.get("externalUrl")
+            if _url:
+                _v = str(_url)
+                assert _v not in (
+                    "http://169.254.169.254",
+                    "http://169.254.169.254/latest/meta-data/",
+                    "http://169.254.170.2",
+                ), f"SSRF: cloud metadata URL blocked {_v}"
         self.requests.append(request)
         return SimpleNamespace(
             affected_count=len(request.records),
