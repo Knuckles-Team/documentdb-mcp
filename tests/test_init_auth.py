@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 
 
 import pytest
+from scion_sdk.exceptions import AuthError
 from starlette.responses import JSONResponse
 
 import documentdb_mcp
@@ -100,10 +101,24 @@ def test_get_client_uri_scenarios():
             with patch.dict(
                 os.environ, {"MONGODB_HOST": "db-server", "MONGODB_PORT": "27018"}
             ):
+                # Auth-or-loopback (CONN-DOCUMENTDB-MCP-SDK-CENTRALIZATION-R002):
+                # a non-loopback host without credentials is refused.
+                with pytest.raises(AuthError, match="DOCUMENTDB_AUTH_REQUIRED"):
+                    get_client()
+
+            # A non-loopback host with credentials in the URI still builds.
+            with patch.dict(
+                os.environ,
+                {
+                    "MONGODB_URI": "mongodb://user:password@db-server:27018/",
+                },
+                clear=True,
+            ):
                 client = get_client()
                 assert client is not None
                 mock_mongo.assert_called_with(
-                    "mongodb://db-server:27018/", serverSelectionTimeoutMS=5000
+                    "mongodb://user:password@db-server:27018/",
+                    serverSelectionTimeoutMS=5000,
                 )
 
 
