@@ -1,5 +1,7 @@
 # CONN-DOCUMENTDB-MCP-SDK-CENTRALIZATION — Capabilities through the SDK
 
+Part: conn.data.documentdb-mcp — documentdb-mcp
+
 Owner: .. Cross-repo IDs: `SCION-CENTRALIZED-CAPABILITIES-R040`.
 
 Extends: [SCION-CENTRALIZED-CAPABILITIES](https://github.com/Knuckles-Team/scion-sdk/blob/main/specs/centralized-capabilities/spec.md)
