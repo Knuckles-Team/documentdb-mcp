@@ -20,7 +20,11 @@ def test_pages_workflow_publishes_the_spec_dashboard() -> None:
         "version": 1,
         "sources": [{"glob": "specs/*/status.json", "kind": "spec"}],
     }
-    assert sorted((ROOT / "specs").glob("*/status.json"))
+    # The central pages pipeline computes specs/*/status.json into its
+    # workspace — generated status files are never tracked (fleet standard,
+    # and the reason main untracked them). The repo-side contract is that
+    # the spec tree the dashboard reads from exists.
+    assert sorted(p.name for p in (ROOT / "specs").iterdir() if p.is_dir())
     assert not (ROOT / ".github/workflows/docs.yml").exists()
 
 
