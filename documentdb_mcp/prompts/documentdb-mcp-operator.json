@@ -61,13 +61,16 @@
     },
     "guardrails": {
       "approval_required": [
+        "documentdb_create_user",
         "documentdb_delete_many",
         "documentdb_delete_one",
         "documentdb_drop_collection",
         "documentdb_drop_database",
         "documentdb_drop_user",
         "documentdb_find_one_and_delete",
-        "documentdb_run_command"
+        "documentdb_replace_one",
+        "documentdb_run_command",
+        "documentdb_update_user"
       ],
       "never": [
         "Delete or drop without explicit approval.",

@@ -39,10 +39,12 @@
     },
     "guardrails": {
       "approval_required": [
+        "documentdb_create_user",
         "documentdb_drop_collection",
         "documentdb_drop_database",
         "documentdb_drop_user",
-        "documentdb_run_command"
+        "documentdb_run_command",
+        "documentdb_update_user"
       ],
       "never": [
         "Drop a database, collection or user without approval."

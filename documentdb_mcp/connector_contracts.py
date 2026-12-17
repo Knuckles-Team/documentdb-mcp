@@ -695,6 +695,21 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "documentdb_aggregate": "read",
+    "documentdb_binary_version": "read",
+    "documentdb_create_collection": "write",
+    "documentdb_create_database": "write",
+    "documentdb_create_user": "destructive",
+    "documentdb_distinct": "read",
     "documentdb_ingest_catalog": "write",
     "documentdb_ingest_documents": "write",
+    "documentdb_insert_many": "write",
+    "documentdb_insert_one": "write",
+    "documentdb_rename_collection": "write",
+    "documentdb_replace_one": "destructive",
+    "documentdb_run_command": "destructive",
+    "documentdb_update_many": "write",
+    "documentdb_update_one": "write",
+    "documentdb_update_user": "destructive",
+    "documentdb_users_info": "read",
 }

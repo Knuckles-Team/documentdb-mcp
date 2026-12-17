@@ -44,7 +44,8 @@
       "approval_required": [
         "documentdb_delete_many",
         "documentdb_delete_one",
-        "documentdb_find_one_and_delete"
+        "documentdb_find_one_and_delete",
+        "documentdb_replace_one"
       ],
       "never": [
         "Delete without counting the filter first.",
