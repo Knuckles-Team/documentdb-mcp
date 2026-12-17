@@ -11,3 +11,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T005 [US1] CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R005 Data analyst agent: answer questions from collections and make them findable in the graph.
 - [ ] T006 [US1] CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R006 Database administrator agent: provision and secure databases, collections and users.
 - [ ] T007 [US1] CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R007 DocumentDB operator agent.
+- [ ] T008 [US1] CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R008 Every hand-written tool states its effect: read, write or destructive.
