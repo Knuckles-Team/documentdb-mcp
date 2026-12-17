@@ -55,6 +55,10 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 1. `CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R001`: the documentdb-mcp console script (documentdb_mcp.mcp_server:mcp_server) builds the server with scion_sdk.connector.build_server, which loads the entry point documentdb_mcp:connector (documentdb_mcp/__init__.py:87) and serves the packaged skills, ontology and prompts.
 2. `CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R002`: the ontology loader reads `documentdb_mcp/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+3. `CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R004`: MCP `prompts/list` -> `documentdb_mcp/prompts/documentdb-mcp-application-developer.json` served by the SDK from the package.
+4. `CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `documentdb_mcp/prompts/documentdb-mcp-data-analyst.json` served by the SDK from the package.
+5. `CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `documentdb_mcp/prompts/documentdb-mcp-database-administrator.json` served by the SDK from the package.
+6. `CONN-DOCUMENTDB-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `documentdb_mcp/prompts/documentdb-mcp-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
