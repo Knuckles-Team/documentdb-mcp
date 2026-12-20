@@ -1,4 +1,7 @@
 # Documentdb Mcp
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/documentdb--mcp-blue)](https://knuckles-team.github.io/documentdb-mcp/) [![Canopy](https://img.shields.io/badge/canopy-documentdb--mcp-green)](https://knuckles-team.github.io/architecture/#repo=documentdb-mcp) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## CLI or API | MCP
 
 ![PyPI - Version](https://img.shields.io/pypi/v/documentdb-mcp)

@@ -1,16 +1,23 @@
-# documentdb-mcp
+# MongoDB
 
-deterministic tool surface over **DocumentDB**, the MongoDB-compatible open-source
-document database built on PostgreSQL.
+Connects to MongoDB to list databases and collections, run queries and aggregations, and insert, update or delete documents.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `documentdb-mcp`, maintained alongside
-    every release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/documentdb-mcp)](https://pypi.org/project/documentdb-mcp/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/documentdb-mcp)](https://github.com/Knuckles-Team/documentdb-mcp/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/documentdb-mcp)
+- How many documents are in this collection?
+- Which databases exist on this server?
+- Can you find orders over one hundred dollars?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="MongoDB tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install documentdb-mcp
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `documentdb_create_collection`, `documentdb_create_database`, `documentdb_create_user`, `documentdb_delete_many`.
 
 ## Overview
 
